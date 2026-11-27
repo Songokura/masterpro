@@ -298,7 +298,7 @@
     tl.from('.hero-kick', { opacity: .01, y: 14, duration: .9, ease: E }, 0);
     if (split) tl.from(split.chars, { opacity: .01, y: 26, filter: 'blur(8px)', duration: 1.1, ease: E, stagger: .022, onComplete: function () { if (split) { split.revert(); split = null; fitH1(); } } }, .1);
     else tl.from(h1, { opacity: .01, y: 26, duration: 1.1, ease: E }, .1);
-    tl.from('.hero-lead', { opacity: .01, y: 18, duration: 1, ease: E }, .75)
+    tl.from('.hero-lead', { y: 14, duration: 1, ease: E }, .2)
       .from('.hero-btns .btn', { opacity: .01, y: 18, duration: .9, ease: E, stagger: .09 }, .9)
       .to(state, { r0: .13, duration: 2.4, ease: 'power2.inOut', onUpdate: render }, 1.1);
     /* сцена: маршрут и наезд на окно */
