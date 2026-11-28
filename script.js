@@ -303,7 +303,7 @@
       .to(state, { r0: .13, duration: 2.4, ease: 'power2.inOut', onUpdate: render }, 1.1);
     /* сцена: маршрут и наезд на окно */
     gsap.to(state, { p: 1, ease: 'none', onUpdate: render,
-      scrollTrigger: { trigger: hero, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * (S && S.m ? 1.35 : 1.7)); }, pin: true, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: hero, start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * (S && S.m ? 1.35 : 1.7)); }, pin: true, pinSpacer: hero.parentNode.classList.contains('hero-pin') ? hero.parentNode : undefined, scrub: .7, anticipatePin: 1, invalidateOnRefresh: true } });
     /* нить маршрута */
     var flow = $('#flow'), tf = $('.thread-f'), th = $('.thread-h');
     var setF = gsap.quickSetter(tf, 'scaleY'), setH = gsap.quickSetter(th, 'y', 'px');
