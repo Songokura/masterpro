@@ -291,7 +291,7 @@
     E = 'power3.out';
     /* вход героя */
     var h1 = $('#h1'), tl = gsap.timeline({ delay: .15 });
-    if (window.SplitText && lang === 'ru') {
+    if (window.SplitText && lang === 'ru' && (!document.fonts || document.fonts.status === 'loaded')) {
       gsap.registerPlugin(SplitText);
       try { split = new SplitText($$('.l1,.l2', h1), { type: 'words,chars', charsClass: 'ch' }); } catch (e) { split = null; }
     }
