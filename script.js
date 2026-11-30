@@ -209,12 +209,12 @@
     }
     var a = smooth((p - .6) / .14);
     scene.classList.toggle('arrived', p > .6 || RM);
-    $$('.hatch-light', S.g).forEach(function (n) { n.style.opacity = RM ? 1 : a; });
+    (S.hl || (S.hl = $$('.hatch-light', S.g))).forEach(function (n) { n.style.opacity = RM ? 1 : a; });
     var to = RM ? 1 : 1 - smooth(p / .2);
     txt.style.opacity = to; txt.style.transform = RM ? 'none' : 'translate3d(0,' + (-(1 - to) * 70).toFixed(1) + 'px,0)'; txt.style.pointerEvents = to < .3 ? 'none' : '';
     if (sc) sc.style.opacity = to;
     end.style.opacity = smooth((p - .8) / .14);
-    var mk = $('.mark', S.g); if (mk) mk.style.opacity = 1 - e;
+    var mk = S.mk || (S.mk = $('.mark', S.g)); if (mk) mk.style.opacity = 1 - e;
   }
   if (scene) {
     measure(true);
@@ -231,6 +231,13 @@
         $$('svg.ly', scene).forEach(function (v) { try { on ? v.unpauseAnimations() : v.pauseAnimations(); } catch (e) {} });
       }).observe(hero);
     }
+  }
+
+  /* ---------- вне экрана бесконечные анимации стоят ---------- */
+  var TOUCH = window.matchMedia('(max-width:860px),(hover:none)').matches;
+  if ('IntersectionObserver' in window) {
+    var offIo = new IntersectionObserver(function (en) { en.forEach(function (x) { x.target.classList.toggle('off', !x.isIntersecting); }); }, { rootMargin: '200px 0px' });
+    $$('.sec,.zeros,.ftr').forEach(function (el) { offIo.observe(el); });
   }
 
   /* ---------- появление ---------- */
@@ -318,13 +325,14 @@
     ScrollTrigger.create({ trigger: flow, start: 'top 62%', end: 'bottom 62%', scrub: .5, onUpdate: function (self) { var H = flow.offsetHeight; setF(self.progress); setH(self.progress * H); } });
     /* шаги */
     var steps = $('#steps');
+    var stepEls = steps ? $$('.step', steps) : [];
     if (steps) ScrollTrigger.create({ trigger: steps, start: 'top 78%', end: 'bottom 55%', scrub: .5, onUpdate: function (self) {
       var p = self.progress; steps.style.setProperty('--p', p.toFixed(3));
-      $$('.step', steps).forEach(function (s, i) { s.classList.toggle('on', p > i * .25 + .02); });
+      stepEls.forEach(function (s, i) { var on = p > i * .25 + .02; if (s._on !== on) { s._on = on; s.classList.toggle('on', on); } });
     } });
     /* параллакс кадров */
     $$('[data-par]').forEach(function (el) { var v = parseFloat(el.getAttribute('data-par')); gsap.fromTo(el, { y: -v }, { y: v, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: .6 } }); });
-    $$('.topo').forEach(function (el) { gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+    if (!TOUCH) $$('.topo').forEach(function (el) { gsap.fromTo(el, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
     $$('.svc-art>svg').forEach(function (el) { gsap.fromTo(el.parentNode, { y: 46 }, { y: -46, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } }); });
     /* счётчик цены */
     $$('.cnt').forEach(function (el) {
