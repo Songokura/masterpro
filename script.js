@@ -40,7 +40,15 @@
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
 
+  function fitH2() {
+    $$('.h2').forEach(function (e) {
+      e.style.fontSize = '';
+      var fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
+      while (e.scrollWidth > e.clientWidth + 1 && n++ < 14) { fs *= .95; e.style.fontSize = fs + 'px'; }
+    });
+  }
   function fitH1() {
+    fitH2();
     var h = $('#h1'); if (!h) return;
     h.style.fontSize = '';
     if (window.innerWidth <= 720) return;
