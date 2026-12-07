@@ -127,6 +127,20 @@
     if (gr) new IntersectionObserver(function (en) { gr.classList.toggle('on', en[0].isIntersecting); }).observe(gr);
   } else seen.forEach(function (el) { el.classList.add('in'); });
 
+  /* ---------- конверсии Google Ads ---------- */
+  function conv(key) {
+    var id = (window.MP_CONV || {})[key];
+    if (!id || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'conversion', { send_to: id, value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  }
+  window.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) conv('phone');
+    else if (h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) conv('contact');
+  }, true);
+
   /* ---------- форма ---------- */
   var form = $('#lead');
   if (form) form.addEventListener('submit', function (e) {
@@ -140,6 +154,7 @@
     if (!ok) return;
     var tech = plain(t('l.' + f.tech.value));
     var msg = t('wa.form', WA_RU).replace('{name}', f.name.value.trim()).replace('{phone}', f.phone.value.trim()).replace('{tech}', tech).replace('{msg}', f.msg.value.trim() || '-');
+    conv('form');
     window.open(WA_BASE + encodeURIComponent(msg), '_blank', 'noopener');
     $('.form-ok', form).hidden = false;
   });
